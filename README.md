@@ -28,12 +28,12 @@ Future services (mail, files, calendar, identity, etc.) will follow the same rul
 ## Philosophy
 
 - **Tool-like, not product-like.** Fast, quiet, trustworthy. The interface frames the work.
-- **Swiss precision / suckless aesthetic.** Typography and whitespace create hierarchy. Geist (sans) + Instrument Serif. High contrast, restrained palette, no decoration that does not earn its place.
+- **Suckless aesthetic.** Typography and whitespace create hierarchy. High contrast, restrained palette, no decoration that does not earn its place. Borders and shadows are rare.
 - **Progressive enhancement.** Server-rendered HTML is the foundation. HTMX adds interactivity. Works without JavaScript where it matters.
 - **Single process where possible.** Embedded SQLite / PocketBase. Low resource use. Easy to backup (copy a directory). Easy to run.
 - **Content and structure first.** Hierarchy, outlines, plain documents, and clear data models over dashboards and chrome.
 - **A page's address is its path.** The header is the short tree of where you are. A note is a child of its collection. No second menu. (From werc, via lessweb.)
-- **Cohesion across the suite.** Same fonts, same spacing, same interaction model, same operational patterns. Moving from one app to another should feel like moving between tools on the same desk, not between different products.
+- **Cohesion across the suite.** Same spacing, same interaction model, same operational patterns. Moving from one app to another should feel like moving between tools on the same desk, not between different products.
 - **You own the instance.** Self-hostable. The panel manages what runs on *your* machine/VPS.
 
 See `CONTEXT.md` for the full design and architectural context.
