@@ -1,0 +1,90 @@
+# lesscloud — Project Context
+
+You are building a **Cloud OS**: a cohesive, minimal web/cloud suite and the management panel that holds it together.
+
+This is not a collection of unrelated self-hosted tools. It is a single environment — like a desktop environment, but for the server and the web — where every application shares philosophy, aesthetic, interaction model, and operational conventions. The goal is to fix the web by building a better one: one you own, one that is quiet, one that stays out of the way of the work.
+
+## Core Idea
+
+A self-hosted instance runs a **panel** (the Cloud OS shell) plus a set of tightly integrated **apps**. The panel manages the server and the services that live on it. The apps are the tools you use. Moving between them should feel continuous.
+
+The panel is the spiritual successor to Cockpit, but purpose-built for this ecosystem rather than a generic Linux admin UI. It surfaces instance health, installed apps, shared identity, storage, networking, and the ability to launch/configure the suite's services.
+
+## Philosophy and Methodology (non-negotiable)
+
+1. **Justification** — Every pixel, process, and dependency must earn its place. If it can be removed without harming the task, remove it.
+2. **Typographic dominance** — Hierarchy comes from size, weight, spacing, and typeface. Not from boxes, shadows, icons, or decoration.
+3. **Swiss precision** — Consistent spacing scale, clear alignment, high contrast, restrained near-monochrome palette. One accent at most, and only when it carries meaning.
+4. **Content and structure first** — The interface frames the work (documents, outlines, sites, contacts, invoices). It does not compete with it.
+5. **Progressive enhancement** — Semantic HTML works without JavaScript. HTMX adds interactivity on top. Prefer server-rendered fragments.
+6. **Tool-like, not product-like** — Fast, dense where useful, readable where reading. Keyboard-friendly. No marketing chrome.
+7. **Single process / low resource where possible** — Embedded SQLite or PocketBase. One binary. Copy a directory to back up. Avoid multi-process fleets unless the problem truly requires it.
+8. **Plain data remains valid** — Prefer formats a human can read and edit (org-mode, Markdown, JSON, plain text) over opaque databases when it makes sense. The web UI is a view, not a lock-in.
+9. **Cohesion across the suite** — Same fonts (Geist sans primary, Instrument Serif for long-form), same spacing, same focus states, same HTMX patterns, same auth and permission model where applicable. An improvement in the shared core appears everywhere.
+10. **You own the instance** — Self-hostable. No required external SaaS. The panel runs on the machine you control.
+
+Fonts: **Geist** (sans), **Instrument Serif** (reading), **Geist Mono** (code/technical). No neon, no purple, no gold, no generic SaaS dashboard look.
+
+## Current Apps and Their Roles
+
+- **lessweb** — The design system, component library, and reference Go + HTMX template. Visual and technical baseline for everything else. Inspired by mox, Miniflux, sourcehut, Lobsters, motherfuckingwebsite.
+- **lessorg** — Org-mode wiki with a fluid, zoomable hierarchical outline as the primary interface. Structure is the UI.
+- **website-builder (Northline)** — Developer-first tool for freelancers building local SMB sites (Astro → Cloudflare Pages). Builder surface is a vim-like CMS/IDE on the lessweb stack.
+- **micro-cloud** — Minimal ERP/office prototype (contacts, documents, basic invoicing/ledger, tasks) on PocketBase + HTMX. Extreme resource frugality.
+
+New apps (mail, files, calendar, identity, monitoring, etc.) must fit the same rules and integrate through the panel and shared core.
+
+## Architecture Direction
+
+### Shared Core
+Extract a reusable Go module (`core/` or published as `github.com/erickgonzalesdev/lessweb` / `lesscore`) that provides:
+
+- Embedded design tokens, base CSS, fonts, HTMX.
+- Common template helpers and layout partials.
+- PocketBase / Laravel-for-Go bootstrap patterns.
+- Shared auth, session, and permission helpers where applicable.
+- HTMX fragment conventions and keyboard patterns.
+
+Every app depends on this core. Changes to design or shared behavior propagate by rebuilding.
+
+### Monorepo
+This repository is the place where the suite is developed together. Apps live under `apps/` (or as sibling directories). The panel lives at the root or under `panel/`. Use a `go.work` during development so local changes to the core are immediately visible.
+
+Individual apps can still be built and self-hosted in isolation (Docker images or single binaries). The monorepo is for the maintainer so improvements stay synchronized.
+
+### Panel
+The Cloud OS panel is the new center:
+
+- Instance overview (resources, health, uptime).
+- App launcher / installed services list with status.
+- Shared identity and basic user management.
+- Storage and backup status.
+- Simple networking / domain / reverse-proxy hints.
+- Ability to start, stop, configure, and update suite apps.
+- Consistent lessweb aesthetic. Server-rendered HTML + HTMX. No heavy client framework.
+
+It should feel like the shell of a desktop environment: always available, quiet, and the place you go to manage the environment rather than to do the primary work.
+
+### Integration Points
+- Shared authentication / session model (or clear SSO story).
+- Common data conventions where apps need to talk (e.g., contacts from micro-cloud usable by other tools).
+- Uniform deploy and backup story (volumes, single-directory backups).
+- The panel as the entry point and status surface for everything.
+
+## What to Avoid
+
+- Generic SaaS dashboard aesthetics.
+- Heavy client-side frameworks (React, Vue, Svelte) for the core suite UI.
+- CSS frameworks (Tailwind, etc.).
+- Multi-process architectures when a single process + embedded DB will do.
+- Locking data into formats that cannot be exported as plain text or standard files.
+- Decorative icons, drop shadows, or visual noise that would not feel at home next to Miniflux or mox.
+- Treating the apps as independent products that happen to share a logo.
+
+## Tone and Decision Rule
+
+Write code, comments, and interfaces that are clear and concise. Prefer readability over cleverness.
+
+When in doubt, ask: "Would this feel at home next to the lessweb reader or the lessorg outline, and does it make the overall environment more coherent?"
+
+This is the place where the web is rebuilt on better terms — quieter, more precise, and owned.
