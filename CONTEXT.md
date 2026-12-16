@@ -22,12 +22,15 @@ The panel is the spiritual successor to Cockpit, but purpose-built for this ecos
 8. **Plain data remains valid** — Prefer formats a human can read and edit (org-mode, Markdown, JSON, plain text) over opaque databases when it makes sense. The web UI is a view, not a lock-in.
 9. **Cohesion across the suite** — Same fonts (Geist sans primary, Instrument Serif for long-form), same spacing, same focus states, same HTMX patterns, same auth and permission model where applicable. An improvement in the shared core appears everywhere.
 10. **You own the instance** — Self-hostable. No required external SaaS. The panel runs on the machine you control.
+11. **A page's address is its path** — From werc (via lessweb). The header is the short tree of where you are, and the current item is marked there. A note or document is a child of its collection, so the reader says `Library / Title` and edit says `Library / Title / Edit`. Do not add a second menu. Structure is visible in the address and the header.
 
 Fonts: **Geist** (sans), **Instrument Serif** (reading), **Geist Mono** (code/technical). No neon, no purple, no gold, no generic SaaS dashboard look.
 
+Inspirations for the baseline (lessweb, and by extension the suite): mox, gamja, Miniflux first; then sourcehut, Lobsters, werc (path = address, directory = list, header = that list), and the plain-document writing sites. When something is added to the list of influences, name the one idea and the change it makes, or the reason the pages stay as they are.
+
 ## Current Apps and Their Roles
 
-- **lessweb** — The design system, component library, and reference Go + HTMX template. Visual and technical baseline for everything else. Inspired by mox, Miniflux, sourcehut, Lobsters, motherfuckingwebsite.
+- **lessweb** — The design system, component library, and reference Go + HTMX template. Visual and technical baseline for everything else. Inspired by mox, Miniflux, sourcehut, Lobsters, motherfuckingwebsite, and werc. A page's address is its path; the header is the short tree; no second menu.
 - **lessorg** — Org-mode wiki with a fluid, zoomable hierarchical outline as the primary interface. Structure is the UI.
 - **website-builder (Northline)** — Developer-first tool for freelancers building local SMB sites (Astro → Cloudflare Pages). Builder surface is a vim-like CMS/IDE on the lessweb stack.
 - **micro-cloud** — Minimal ERP/office prototype (contacts, documents, basic invoicing/ledger, tasks) on PocketBase + HTMX. Extreme resource frugality.
@@ -44,6 +47,7 @@ Extract a reusable Go module (`core/` or published as `github.com/erickgonzalesd
 - PocketBase / Laravel-for-Go bootstrap patterns.
 - Shared auth, session, and permission helpers where applicable.
 - HTMX fragment conventions and keyboard patterns.
+- The path-as-address header pattern and tree navigation conventions.
 
 Every app depends on this core. Changes to design or shared behavior propagate by rebuilding.
 
@@ -61,7 +65,7 @@ The Cloud OS panel is the new center:
 - Storage and backup status.
 - Simple networking / domain / reverse-proxy hints.
 - Ability to start, stop, configure, and update suite apps.
-- Consistent lessweb aesthetic. Server-rendered HTML + HTMX. No heavy client framework.
+- Consistent lessweb aesthetic. Server-rendered HTML + HTMX. No heavy client framework. Header as the short tree of where you are.
 
 It should feel like the shell of a desktop environment: always available, quiet, and the place you go to manage the environment rather than to do the primary work.
 
@@ -80,6 +84,7 @@ It should feel like the shell of a desktop environment: always available, quiet,
 - Locking data into formats that cannot be exported as plain text or standard files.
 - Decorative icons, drop shadows, or visual noise that would not feel at home next to Miniflux or mox.
 - Treating the apps as independent products that happen to share a logo.
+- Second menus or chrome that duplicates the path shown in the header.
 
 ## Tone and Decision Rule
 
