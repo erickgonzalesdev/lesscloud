@@ -13,18 +13,16 @@ The panel is the spiritual successor to Cockpit, but purpose-built for this ecos
 ## Philosophy and Methodology (non-negotiable)
 
 1. **Justification** — Every pixel, process, and dependency must earn its place. If it can be removed without harming the task, remove it.
-2. **Typographic dominance** — Hierarchy comes from size, weight, spacing, and typeface. Not from boxes, shadows, icons, or decoration.
-3. **Swiss precision** — Consistent spacing scale, clear alignment, high contrast, restrained near-monochrome palette. One accent at most, and only when it carries meaning.
+2. **Typographic dominance** — Hierarchy comes from size, weight, and spacing, not from boxes, shadows, icons, or decoration.
+3. **Restraint** — High contrast, limited palette. One accent at most, and only when it carries meaning. Prefer near-monochrome. No decoration that does not earn its place.
 4. **Content and structure first** — The interface frames the work (documents, outlines, sites, contacts, invoices). It does not compete with it.
 5. **Progressive enhancement** — Semantic HTML works without JavaScript. HTMX adds interactivity on top. Prefer server-rendered fragments.
 6. **Tool-like, not product-like** — Fast, dense where useful, readable where reading. Keyboard-friendly. No marketing chrome.
 7. **Single process / low resource where possible** — Embedded SQLite or PocketBase. One binary. Copy a directory to back up. Avoid multi-process fleets unless the problem truly requires it.
 8. **Plain data remains valid** — Prefer formats a human can read and edit (org-mode, Markdown, JSON, plain text) over opaque databases when it makes sense. The web UI is a view, not a lock-in.
-9. **Cohesion across the suite** — Same fonts (Geist sans primary, Instrument Serif for long-form), same spacing, same focus states, same HTMX patterns, same auth and permission model where applicable. An improvement in the shared core appears everywhere.
+9. **Cohesion across the suite** — Same spacing, same focus states, same HTMX patterns, same auth and permission model where applicable. An improvement in the shared core appears everywhere.
 10. **You own the instance** — Self-hostable. No required external SaaS. The panel runs on the machine you control.
 11. **A page's address is its path** — From werc (via lessweb). The header is the short tree of where you are, and the current item is marked there. A note or document is a child of its collection, so the reader says `Library / Title` and edit says `Library / Title / Edit`. Do not add a second menu. Structure is visible in the address and the header.
-
-Fonts: **Geist** (sans), **Instrument Serif** (reading), **Geist Mono** (code/technical). No neon, no purple, no gold, no generic SaaS dashboard look.
 
 Inspirations for the baseline (lessweb, and by extension the suite): mox, gamja, Miniflux first; then sourcehut, Lobsters, werc (path = address, directory = list, header = that list), and the plain-document writing sites. When something is added to the list of influences, name the one idea and the change it makes, or the reason the pages stay as they are.
 
