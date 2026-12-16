@@ -18,7 +18,7 @@ Current and planned apps live here as siblings. Improvements to shared pieces fl
 
 | Project | Role |
 |---------|------|
-| [lessweb](https://github.com/erickgonzalesdev/lessweb) | Minimal design system, component library, and Go + HTMX starter. The visual and technical baseline. |
+| [lessweb](https://github.com/erickgonzalesdev/lessweb) | Minimal design system, component library, and Go + HTMX starter. The visual and technical baseline. A page's address is its path. |
 | [lessorg](https://github.com/erickgonzalesdev/lessorg) | Self-hosted org-mode wiki with zoomable hierarchical outline. |
 | [website-builder](https://github.com/erickgonzalesdev/website-builder) (Northline) | Developer-first Astro website builder / CMS + IDE for freelancers. |
 | [micro-cloud](https://github.com/erickgonzalesdev/micro-cloud) | Super-minimal ERP/office suite prototype (contacts, documents, invoicing, ledger) on PocketBase + HTMX. |
@@ -32,6 +32,7 @@ Future services (mail, files, calendar, identity, etc.) will follow the same rul
 - **Progressive enhancement.** Server-rendered HTML is the foundation. HTMX adds interactivity. Works without JavaScript where it matters.
 - **Single process where possible.** Embedded SQLite / PocketBase. Low resource use. Easy to backup (copy a directory). Easy to run.
 - **Content and structure first.** Hierarchy, outlines, plain documents, and clear data models over dashboards and chrome.
+- **A page's address is its path.** The header is the short tree of where you are. A note is a child of its collection. No second menu. (From werc, via lessweb.)
 - **Cohesion across the suite.** Same fonts, same spacing, same interaction model, same operational patterns. Moving from one app to another should feel like moving between tools on the same desk, not between different products.
 - **You own the instance.** Self-hostable. The panel manages what runs on *your* machine/VPS.
 
