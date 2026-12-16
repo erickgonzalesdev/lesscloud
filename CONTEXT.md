@@ -12,25 +12,25 @@ The panel is the spiritual successor to Cockpit, but purpose-built for this ecos
 
 ## Philosophy and Methodology (non-negotiable)
 
-1. **Justification** — Every pixel, process, and dependency must earn its place. If it can be removed without harming the task, remove it.
+1. **Justification** — Every pixel, process, and dependency must earn its place. If it can be removed without harming the task, remove it. Do the task, then stop.
 2. **Typographic dominance** — Hierarchy comes from size, weight, and spacing, not from boxes, shadows, icons, or decoration.
-3. **Restraint** — High contrast, limited palette. One accent at most, and only when it carries meaning. Prefer near-monochrome. No decoration that does not earn its place.
-4. **Content and structure first** — The interface frames the work (documents, outlines, sites, contacts, invoices). It does not compete with it.
-5. **Progressive enhancement** — Semantic HTML works without JavaScript. HTMX adds interactivity on top. Prefer server-rendered fragments.
+3. **Restraint** — High contrast, limited palette. One accent at most, and only when it carries meaning. Prefer near-monochrome. No decoration that does not earn its place. One line of chrome, then the work.
+4. **Content and structure first** — The interface frames the work (documents, outlines, sites, contacts, invoices). It does not compete with it. Writing looks like reading for prose.
+5. **Progressive enhancement** — Semantic HTML works without JavaScript. HTMX adds interactivity on top. Prefer server-rendered fragments. Modal keys (`:` commands, hints, tabs) are progressive enhancement, not a second menu.
 6. **Tool-like, not product-like** — Fast, dense where useful, readable where reading. Keyboard-friendly. No marketing chrome.
 7. **Single process / low resource where possible** — Embedded SQLite or PocketBase. One binary. Copy a directory to back up. Avoid multi-process fleets unless the problem truly requires it.
 8. **Plain data remains valid** — Prefer formats a human can read and edit (org-mode, Markdown, JSON, plain text) over opaque databases when it makes sense. The web UI is a view, not a lock-in.
 9. **Cohesion across the suite** — Same spacing, same focus states, same HTMX patterns, same auth and permission model where applicable. An improvement in the shared core appears everywhere.
 10. **You own the instance** — Self-hostable. No required external SaaS. The panel runs on the machine you control.
-11. **A page's address is its path** — From werc (via lessweb). The header is the short tree of where you are, and the current item is marked there. A note or document is a child of its collection, so the reader says `Library / Title` and edit says `Library / Title / Edit`. Do not add a second menu. Structure is visible in the address and the header.
+11. **A page's address is its path** — From werc (via lessweb). The header is the short tree of where you are and the only menu. The current item is marked there. A note or site is a child of its collection, so the reader says `Library / Title` or `Sites / Title` and edit says `Library / Title / Edit` or `Sites / Title / path`. Do not add a second menu. Structure is visible in the address and the header.
 
 Inspirations for the baseline (lessweb, and by extension the suite): mox, gamja, Miniflux first; then sourcehut, Lobsters, werc (path = address, directory = list, header = that list), and the plain-document writing sites. When something is added to the list of influences, name the one idea and the change it makes, or the reason the pages stay as they are.
 
 ## Current Apps and Their Roles
 
-- **lessweb** — The design system, component library, and reference Go + HTMX template. Visual and technical baseline for everything else. Inspired by mox, Miniflux, sourcehut, Lobsters, motherfuckingwebsite, and werc. A page's address is its path; the header is the short tree; no second menu.
+- **lessweb** — The design system, component library, and reference Go + HTMX template. Visual and technical baseline for everything else. Inspired by mox, Miniflux, sourcehut, Lobsters, motherfuckingwebsite, and werc. A page's address is its path; the header is the short tree and the only menu.
 - **lessorg** — Org-mode wiki with a fluid, zoomable hierarchical outline as the primary interface. Structure is the UI.
-- **website-builder (Northline)** — Developer-first tool for freelancers building local SMB sites (Astro → Cloudflare Pages). Builder surface is a vim-like CMS/IDE on the lessweb stack.
+- **website-builder (Northline)** — Developer-first tool for freelancers building local SMB sites (Astro → Cloudflare Pages). Builder surface is a lean lessweb shell: Sites is the directory, a site is `Sites / Title`, header is the only menu, CMS content uses the reading face (writing looks like reading), source stays mono, workspace focused on edit → build → preview with progressive modal keys. No second menu, no inbox-first chrome.
 - **micro-cloud** — Minimal ERP/office prototype (contacts, documents, basic invoicing/ledger, tasks) on PocketBase + HTMX. Extreme resource frugality.
 
 New apps (mail, files, calendar, identity, monitoring, etc.) must fit the same rules and integrate through the panel and shared core.
@@ -45,7 +45,8 @@ Extract a reusable Go module (`core/` or published as `github.com/erickgonzalesd
 - PocketBase / Laravel-for-Go bootstrap patterns.
 - Shared auth, session, and permission helpers where applicable.
 - HTMX fragment conventions and keyboard patterns.
-- The path-as-address header pattern and tree navigation conventions.
+- The path-as-address header pattern and tree navigation conventions (header as the only menu).
+- Write-as-read conventions for prose content.
 
 Every app depends on this core. Changes to design or shared behavior propagate by rebuilding.
 
@@ -63,7 +64,7 @@ The Cloud OS panel is the new center:
 - Storage and backup status.
 - Simple networking / domain / reverse-proxy hints.
 - Ability to start, stop, configure, and update suite apps.
-- Consistent lessweb aesthetic. Server-rendered HTML + HTMX. No heavy client framework. Header as the short tree of where you are.
+- Consistent lessweb aesthetic. Server-rendered HTML + HTMX. No heavy client framework. Header as the short tree of where you are and the only menu.
 
 It should feel like the shell of a desktop environment: always available, quiet, and the place you go to manage the environment rather than to do the primary work.
 
@@ -83,6 +84,7 @@ It should feel like the shell of a desktop environment: always available, quiet,
 - Decorative icons, drop shadows, or visual noise that would not feel at home next to Miniflux or mox.
 - Treating the apps as independent products that happen to share a logo.
 - Second menus or chrome that duplicates the path shown in the header.
+- Inbox-first or feature-first desks that bury the primary work.
 
 ## Tone and Decision Rule
 
