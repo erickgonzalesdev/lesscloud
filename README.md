@@ -8,11 +8,11 @@ A desktop environment for the self-hosted web. One philosophy, one aesthetic, on
 
 lesscloud is the umbrella for an all-encompassing self-hosted suite:
 
-- A **management panel** that functions mainly as a simple, suckless, dwm/vim-like TrueNAS / Coolify / Cockpit / Dockge / homepage / launcher for all the apps and services in the suite.
+- A **management panel** that is a simple, suckless, dwm/vim-like full Cloud OS: TrueNAS / Coolify / Cockpit / Dockge / homepage / launcher, plus the core system management needed to run the instance (storage, networking, identity, services, monitoring, backups).
 - A family of tightly integrated applications that share design, interaction patterns, data conventions, and operational model.
 - The foundation for building and running your own web — not renting someone else's.
 
-Current and planned apps live here as siblings (or as independent GitHub repos that ship a `docker-compose.yaml` when needed). Improvements to shared pieces flow to everything. The panel is the launcher and status surface; the apps do the work.
+Current and planned apps live here as siblings (or as independent GitHub repos that ship a `docker-compose.yaml` when needed). Improvements to shared pieces flow to everything. The panel is the launcher, status surface, and system shell; the apps do the work.
 
 ## Included projects (current)
 
@@ -42,7 +42,7 @@ See `CONTEXT.md` for the full design and architectural context. See `PROMPT.md` 
 
 ```
 lesscloud/
-├── panel/                 # Cloud OS management panel (suckless dwm/vim-like launcher / Coolify-Cockpit hybrid)
+├── panel/                 # Cloud OS management panel (suckless dwm/vim-like full Cloud OS)
 ├── apps/
 │   ├── lessweb/           # design system + reference app
 │   ├── lessorg/
@@ -55,7 +55,7 @@ lesscloud/
 └── README.md
 ```
 
-The individual apps currently live in their own repositories. They will be brought into this monorepo (via move, subtree, or submodule) so shared improvements stay in lockstep, or remain independent repos that expose a `docker-compose.yaml` for the panel to manage. The panel is the new center of gravity: a simple launcher and status surface.
+The individual apps currently live in their own repositories. They will be brought into this monorepo (via move, subtree, or submodule) so shared improvements stay in lockstep, or remain independent repos that expose a `docker-compose.yaml` for the panel to manage. The panel is the new center of gravity: a full but quiet Cloud OS shell.
 
 ## Status
 
