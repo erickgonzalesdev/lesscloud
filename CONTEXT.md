@@ -8,7 +8,9 @@ This is not a collection of unrelated self-hosted tools. It is a single environm
 
 A self-hosted instance runs a **panel** (the Cloud OS shell) plus a set of tightly integrated **apps**. The panel manages the server and the services that live on it. The apps are the tools you use. Moving between them should feel continuous.
 
-The panel is the spiritual successor to Cockpit, but purpose-built for this ecosystem rather than a generic Linux admin UI. It surfaces instance health, installed apps, shared identity, storage, networking, and the ability to launch/configure the suite's services.
+The panel functions mainly as a simple, suckless, dwm/vim-like TrueNAS / Coolify / Cockpit / Dockge / homepage / launcher for all the apps and services in lesscloud. It is the entry point, the status surface, and the place you go to start, stop, and observe what is running. It is not a heavy admin dashboard; it is the shell.
+
+Apps and services can be independent GitHub repositories that include a `docker-compose.yaml` (or equivalent) when containerization is useful. The panel can discover, launch, and manage them. Deep shared-core integration is preferred for first-party apps; a compose file is sufficient for anything that needs to be launched and monitored.
 
 ## Philosophy and Methodology (non-negotiable)
 
@@ -33,7 +35,7 @@ Inspirations for the baseline (lessweb, and by extension the suite): mox, gamja,
 - **website-builder (Northline)** — Developer-first tool for freelancers building local SMB sites (Astro → Cloudflare Pages). Builder surface is a lean lessweb shell: Sites is the directory, a site is `Sites / Title`, header is the only menu, CMS content uses the reading face (writing looks like reading), source stays mono, workspace focused on edit → build → preview with progressive modal keys. No second menu, no inbox-first chrome.
 - **micro-cloud** — Minimal ERP/office prototype (contacts, documents, basic invoicing/ledger, tasks) on PocketBase + HTMX. Extreme resource frugality.
 
-New apps (mail, files, calendar, identity, monitoring, etc.) must fit the same rules and integrate through the panel and shared core.
+New apps (mail, files, calendar, identity, monitoring, etc.) must fit the same rules and integrate through the panel and shared core. Preexisting web apps should be told they are now part of lesscloud (see `PROMPT.md`).
 
 ## Architecture Direction
 
@@ -48,30 +50,30 @@ Extract a reusable Go module (`core/` or published as `github.com/erickgonzalesd
 - The path-as-address header pattern and tree navigation conventions (header as the only menu).
 - Write-as-read conventions for prose content.
 
-Every app depends on this core. Changes to design or shared behavior propagate by rebuilding.
+Every first-party app depends on this core. Changes to design or shared behavior propagate by rebuilding. Other apps can remain independent repositories that ship a `docker-compose.yaml` for the panel to launch and monitor.
 
 ### Monorepo
 This repository is the place where the suite is developed together. Apps live under `apps/` (or as sibling directories). The panel lives at the root or under `panel/`. Use a `go.work` during development so local changes to the core are immediately visible.
 
-Individual apps can still be built and self-hosted in isolation (Docker images or single binaries). The monorepo is for the maintainer so improvements stay synchronized.
+Individual apps can still be built and self-hosted in isolation (Docker images or single binaries). The monorepo is for the maintainer so improvements stay synchronized. Independent repos with a compose file are also first-class for the panel.
 
 ### Panel
-The Cloud OS panel is the new center:
+The Cloud OS panel is the new center. It functions mainly as a simple, suckless, dwm/vim-like TrueNAS / Coolify / Cockpit / Dockge / homepage / launcher for every app and service in the suite:
 
 - Instance overview (resources, health, uptime).
 - App launcher / installed services list with status.
 - Shared identity and basic user management.
 - Storage and backup status.
 - Simple networking / domain / reverse-proxy hints.
-- Ability to start, stop, configure, and update suite apps.
-- Consistent lessweb aesthetic. Server-rendered HTML + HTMX. No heavy client framework. Header as the short tree of where you are and the only menu.
+- Ability to start, stop, configure, and update suite apps (including those that arrive as independent repos with a `docker-compose.yaml`).
+- Consistent lessweb aesthetic. Server-rendered HTML + HTMX. No heavy client framework. Header as the short tree of where you are and the only menu. Keyboard-first, modal where useful, quiet everywhere else.
 
-It should feel like the shell of a desktop environment: always available, quiet, and the place you go to manage the environment rather than to do the primary work.
+It should feel like the shell of a desktop environment: always available, quiet, and the place you go to manage the environment rather than to do the primary work. Dense where useful, empty where not. One line of status, then the list of tools.
 
 ### Integration Points
 - Shared authentication / session model (or clear SSO story).
 - Common data conventions where apps need to talk (e.g., contacts from micro-cloud usable by other tools).
-- Uniform deploy and backup story (volumes, single-directory backups).
+- Uniform deploy and backup story (volumes, single-directory backups, or compose-managed volumes).
 - The panel as the entry point and status surface for everything.
 
 ## What to Avoid
@@ -85,6 +87,7 @@ It should feel like the shell of a desktop environment: always available, quiet,
 - Treating the apps as independent products that happen to share a logo.
 - Second menus or chrome that duplicates the path shown in the header.
 - Inbox-first or feature-first desks that bury the primary work.
+- Turning the panel into a full Cockpit clone or a marketing homepage. Keep it a launcher.
 
 ## Tone and Decision Rule
 
