@@ -8,11 +8,11 @@ A desktop environment for the self-hosted web. One philosophy, one aesthetic, on
 
 lesscloud is the umbrella for an all-encompassing self-hosted suite:
 
-- A **management panel** (inspired by Cockpit, but purpose-built for this ecosystem) that lets you manage the server/instance and the apps that run on it.
+- A **management panel** that functions mainly as a simple, suckless, dwm/vim-like TrueNAS / Coolify / Cockpit / Dockge / homepage / launcher for all the apps and services in the suite.
 - A family of tightly integrated applications that share design, interaction patterns, data conventions, and operational model.
 - The foundation for building and running your own web — not renting someone else's.
 
-Current and planned apps live here as siblings. Improvements to shared pieces flow to everything.
+Current and planned apps live here as siblings (or as independent GitHub repos that ship a `docker-compose.yaml` when needed). Improvements to shared pieces flow to everything. The panel is the launcher and status surface; the apps do the work.
 
 ## Included projects (current)
 
@@ -23,7 +23,7 @@ Current and planned apps live here as siblings. Improvements to shared pieces fl
 | [website-builder](https://github.com/erickgonzalesdev/website-builder) (Northline) | Developer-first Astro website builder / CMS + IDE. Lean lessweb shell: Sites / Title path, header as only menu, writing looks like reading for content, focused on edit → build → preview. |
 | [micro-cloud](https://github.com/erickgonzalesdev/micro-cloud) | Super-minimal ERP/office suite prototype (contacts, documents, invoicing, ledger) on PocketBase + HTMX. |
 
-Future services (mail, files, calendar, identity, etc.) will follow the same rules and integrate through the panel.
+Future services (mail, files, calendar, identity, etc.) will follow the same rules and integrate through the panel. Apps and services can be plain GitHub repositories that include a `docker-compose.yaml` (or equivalent) when containerization is useful; the panel can discover and launch them.
 
 ## Philosophy
 
@@ -36,13 +36,13 @@ Future services (mail, files, calendar, identity, etc.) will follow the same rul
 - **Cohesion across the suite.** Same spacing, same interaction model, same operational patterns. Moving from one app to another should feel like moving between tools on the same desk, not between different products.
 - **You own the instance.** Self-hostable. The panel manages what runs on *your* machine/VPS.
 
-See `CONTEXT.md` for the full design and architectural context.
+See `CONTEXT.md` for the full design and architectural context. See `PROMPT.md` for the text to give preexisting web apps so they know they are now part of lesscloud.
 
 ## Repository structure (intended)
 
 ```
 lesscloud/
-├── panel/                 # Cloud OS management panel (Cockpit-like, but ours)
+├── panel/                 # Cloud OS management panel (suckless dwm/vim-like launcher / Coolify-Cockpit hybrid)
 ├── apps/
 │   ├── lessweb/           # design system + reference app
 │   ├── lessorg/
@@ -51,10 +51,11 @@ lesscloud/
 ├── core/                  # shared Go module: design tokens, base CSS, helpers, PocketBase bootstrap, HTMX patterns
 ├── docs/
 ├── CONTEXT.md
+├── PROMPT.md              # integration prompt for preexisting apps
 └── README.md
 ```
 
-The individual apps currently live in their own repositories. They will be brought into this monorepo (via move, subtree, or submodule) so shared improvements stay in lockstep. The panel is the new center of gravity.
+The individual apps currently live in their own repositories. They will be brought into this monorepo (via move, subtree, or submodule) so shared improvements stay in lockstep, or remain independent repos that expose a `docker-compose.yaml` for the panel to manage. The panel is the new center of gravity: a simple launcher and status surface.
 
 ## Status
 
