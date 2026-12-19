@@ -8,9 +8,9 @@ This is not a collection of unrelated self-hosted tools. It is a single environm
 
 A self-hosted instance runs a **panel** (the Cloud OS shell) plus a set of tightly integrated **apps**. The panel manages the server and the services that live on it. The apps are the tools you use. Moving between them should feel continuous.
 
-The panel is a simple, suckless, dwm/vim-like full Cloud OS. It combines the launcher/homepage role with the system management found in TrueNAS, Coolify, Cockpit, and Dockge: storage, networking, identity, services, monitoring, backups, and the ability to launch and observe every app. It remains quiet and keyboard-first. It is the shell, not a marketing dashboard.
+The panel is a simple, suckless, dwm/vim-like full Cloud OS. It combines the launcher/homepage role with the system management found in TrueNAS, Coolify, Railway, Cockpit, and Dockge: storage, networking, identity, services, monitoring, backups, and the ability to launch and observe every app. It is also the deployment surface specifically for Laravel for Go + HTMX + PocketBase web apps. It remains quiet and keyboard-first. It is the shell, not a marketing dashboard.
 
-Apps and services can be independent GitHub repositories that include a `docker-compose.yaml` (or equivalent) when containerization is useful. The panel can discover, launch, and manage them. Deep shared-core integration is preferred for first-party apps; a compose file is sufficient for anything that needs to be launched and monitored.
+Apps and services can be independent GitHub repositories that include a `docker-compose.yaml` (or equivalent) when containerization is useful. The panel can discover, launch, and manage them. Deep shared-core integration is preferred for first-party apps; a compose file is sufficient for anything that needs to be launched and monitored. Laravel for Go + HTMX + PocketBase apps are first-class deploy targets: the panel understands their layout (single binary or container, `PB_DATA` volume, env vars, health check, domain).
 
 ## Philosophy and Methodology (non-negotiable)
 
@@ -58,7 +58,7 @@ This repository is the place where the suite is developed together. Apps live un
 Individual apps can still be built and self-hosted in isolation (Docker images or single binaries). The monorepo is for the maintainer so improvements stay synchronized. Independent repos with a compose file are also first-class for the panel.
 
 ### Panel
-The Cloud OS panel is the new center. It is a simple, suckless, dwm/vim-like full Cloud OS that includes TrueNAS-like system features while remaining a quiet launcher:
+The Cloud OS panel is the new center. It is a simple, suckless, dwm/vim-like full Cloud OS that includes TrueNAS-like system features and Coolify/Railway-style deployment for Laravel for Go + HTMX + PocketBase apps, while remaining a quiet launcher:
 
 - Instance overview (CPU, memory, disk, network, uptime, health).
 - App launcher / installed services list with status, start/stop/restart, logs.
@@ -69,15 +69,24 @@ The Cloud OS panel is the new center. It is a simple, suckless, dwm/vim-like ful
 - Monitoring and alerts: basic resource graphs, service health, simple notifications.
 - Backups and replication: status, schedules, restore points (copy a directory or volume where possible).
 - Certificates and updates: TLS cert status, system/package update hints.
+- **Laravel for Go + HTMX + PocketBase deploy surface** (Coolify/Railway-style):
+  - Deploy from Git (repo + branch or tag).
+  - Environment variables (including `APP_KEY`, `APP_URL`, `PB_DATA`, and app-specific vars).
+  - Persistent volume for PocketBase data (`PB_DATA` / `storage/pb_data`).
+  - Domain and TLS assignment.
+  - Port and health-check configuration (e.g. `GET /up`).
+  - Build and deploy logs.
+  - One-click redeploy / restart.
+  - Optional Dockerfile or default Laravel-for-Go + PocketBase image pattern.
 - Consistent lessweb aesthetic. Server-rendered HTML + HTMX. No heavy client framework. Header as the short tree of where you are and the only menu. Keyboard-first, modal where useful, quiet everywhere else.
 
-It should feel like the shell of a desktop environment and a lightweight TrueNAS/Coolify hybrid: always available, dense where the data matters, empty where it does not. One line of status, then the list of tools and system resources. Path-as-address throughout (e.g. `Storage / Pool / Dataset`, `Apps / lessorg`, `Network / Interfaces`).
+It should feel like the shell of a desktop environment, a lightweight TrueNAS/Coolify hybrid, and a self-hosted Railway for the Laravel for Go + HTMX + PocketBase stack: always available, dense where the data matters, empty where it does not. One line of status, then the list of tools, system resources, and deployable apps. Path-as-address throughout (e.g. `Storage / Pool / Dataset`, `Apps / lessorg`, `Deploy / website-builder / Logs`, `Network / Interfaces`).
 
 ### Integration Points
 - Shared authentication / session model (or clear SSO story).
 - Common data conventions where apps need to talk (e.g., contacts from micro-cloud usable by other tools).
 - Uniform deploy and backup story (volumes, single-directory backups, or compose-managed volumes).
-- The panel as the entry point, status surface, and system management shell for everything.
+- The panel as the entry point, status surface, system management shell, and deploy target for Laravel for Go + HTMX + PocketBase apps.
 
 ## What to Avoid
 
@@ -90,7 +99,7 @@ It should feel like the shell of a desktop environment and a lightweight TrueNAS
 - Treating the apps as independent products that happen to share a logo.
 - Second menus or chrome that duplicates the path shown in the header.
 - Inbox-first or feature-first desks that bury the primary work.
-- Turning the panel into a full Cockpit clone or a marketing homepage. Keep it a quiet, keyboard-first Cloud OS shell with the system features that earn their place.
+- Turning the panel into a full Cockpit clone or a marketing homepage. Keep it a quiet, keyboard-first Cloud OS shell with the system and deploy features that earn their place.
 
 ## Tone and Decision Rule
 
