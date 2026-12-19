@@ -8,11 +8,11 @@ A desktop environment for the self-hosted web. One philosophy, one aesthetic, on
 
 lesscloud is the umbrella for an all-encompassing self-hosted suite:
 
-- A **management panel** that is a simple, suckless, dwm/vim-like full Cloud OS: TrueNAS / Coolify / Cockpit / Dockge / homepage / launcher, plus the core system management needed to run the instance (storage, networking, identity, services, monitoring, backups).
+- A **management panel** that is a simple, suckless, dwm/vim-like full Cloud OS: TrueNAS / Coolify / Railway / Cockpit / Dockge / homepage / launcher, plus the core system management needed to run the instance (storage, networking, identity, services, monitoring, backups). It is also the deployment surface for Laravel for Go + HTMX + PocketBase web apps.
 - A family of tightly integrated applications that share design, interaction patterns, data conventions, and operational model.
 - The foundation for building and running your own web — not renting someone else's.
 
-Current and planned apps live here as siblings (or as independent GitHub repos that ship a `docker-compose.yaml` when needed). Improvements to shared pieces flow to everything. The panel is the launcher, status surface, and system shell; the apps do the work.
+Current and planned apps live here as siblings (or as independent GitHub repos that ship a `docker-compose.yaml` when needed). Improvements to shared pieces flow to everything. The panel is the launcher, status surface, system shell, and deploy target; the apps do the work.
 
 ## Included projects (current)
 
@@ -23,7 +23,7 @@ Current and planned apps live here as siblings (or as independent GitHub repos t
 | [website-builder](https://github.com/erickgonzalesdev/website-builder) (Northline) | Developer-first Astro website builder / CMS + IDE. Lean lessweb shell: Sites / Title path, header as only menu, writing looks like reading for content, focused on edit → build → preview. |
 | [micro-cloud](https://github.com/erickgonzalesdev/micro-cloud) | Super-minimal ERP/office suite prototype (contacts, documents, invoicing, ledger) on PocketBase + HTMX. |
 
-Future services (mail, files, calendar, identity, etc.) will follow the same rules and integrate through the panel. Apps and services can be plain GitHub repositories that include a `docker-compose.yaml` (or equivalent) when containerization is useful; the panel can discover and launch them.
+Future services (mail, files, calendar, identity, etc.) will follow the same rules and integrate through the panel. Apps and services can be plain GitHub repositories that include a `docker-compose.yaml` (or equivalent) when containerization is useful; the panel can discover and launch them. Laravel for Go + HTMX + PocketBase apps are first-class deploy targets.
 
 ## Philosophy
 
@@ -42,7 +42,7 @@ See `CONTEXT.md` for the full design and architectural context. See `PROMPT.md` 
 
 ```
 lesscloud/
-├── panel/                 # Cloud OS management panel (suckless dwm/vim-like full Cloud OS)
+├── panel/                 # Cloud OS management panel (suckless dwm/vim-like full Cloud OS + Coolify/Railway-style deploy for Laravel Go apps)
 ├── apps/
 │   ├── lessweb/           # design system + reference app
 │   ├── lessorg/
@@ -55,7 +55,7 @@ lesscloud/
 └── README.md
 ```
 
-The individual apps currently live in their own repositories. They will be brought into this monorepo (via move, subtree, or submodule) so shared improvements stay in lockstep, or remain independent repos that expose a `docker-compose.yaml` for the panel to manage. The panel is the new center of gravity: a full but quiet Cloud OS shell.
+The individual apps currently live in their own repositories. They will be brought into this monorepo (via move, subtree, or submodule) so shared improvements stay in lockstep, or remain independent repos that expose a `docker-compose.yaml` for the panel to manage. The panel is the new center of gravity: a full but quiet Cloud OS shell and deploy surface for the Laravel for Go + HTMX + PocketBase stack.
 
 ## Status
 
