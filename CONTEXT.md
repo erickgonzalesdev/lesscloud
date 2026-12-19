@@ -8,7 +8,7 @@ This is not a collection of unrelated self-hosted tools. It is a single environm
 
 A self-hosted instance runs a **panel** (the Cloud OS shell) plus a set of tightly integrated **apps**. The panel manages the server and the services that live on it. The apps are the tools you use. Moving between them should feel continuous.
 
-The panel functions mainly as a simple, suckless, dwm/vim-like TrueNAS / Coolify / Cockpit / Dockge / homepage / launcher for all the apps and services in lesscloud. It is the entry point, the status surface, and the place you go to start, stop, and observe what is running. It is not a heavy admin dashboard; it is the shell.
+The panel is a simple, suckless, dwm/vim-like full Cloud OS. It combines the launcher/homepage role with the system management found in TrueNAS, Coolify, Cockpit, and Dockge: storage, networking, identity, services, monitoring, backups, and the ability to launch and observe every app. It remains quiet and keyboard-first. It is the shell, not a marketing dashboard.
 
 Apps and services can be independent GitHub repositories that include a `docker-compose.yaml` (or equivalent) when containerization is useful. The panel can discover, launch, and manage them. Deep shared-core integration is preferred for first-party apps; a compose file is sufficient for anything that needs to be launched and monitored.
 
@@ -58,23 +58,26 @@ This repository is the place where the suite is developed together. Apps live un
 Individual apps can still be built and self-hosted in isolation (Docker images or single binaries). The monorepo is for the maintainer so improvements stay synchronized. Independent repos with a compose file are also first-class for the panel.
 
 ### Panel
-The Cloud OS panel is the new center. It functions mainly as a simple, suckless, dwm/vim-like TrueNAS / Coolify / Cockpit / Dockge / homepage / launcher for every app and service in the suite:
+The Cloud OS panel is the new center. It is a simple, suckless, dwm/vim-like full Cloud OS that includes TrueNAS-like system features while remaining a quiet launcher:
 
-- Instance overview (resources, health, uptime).
-- App launcher / installed services list with status.
-- Shared identity and basic user management.
-- Storage and backup status.
-- Simple networking / domain / reverse-proxy hints.
-- Ability to start, stop, configure, and update suite apps (including those that arrive as independent repos with a `docker-compose.yaml`).
+- Instance overview (CPU, memory, disk, network, uptime, health).
+- App launcher / installed services list with status, start/stop/restart, logs.
+- Storage: pools/datasets/volumes, usage, snapshots, simple replication or backup targets.
+- Networking: interfaces, addresses, basic firewall or reverse-proxy hints, domain/TLS status.
+- Identity: users, groups, shared authentication for suite apps.
+- Services and containers: discover and manage apps (including those that arrive as independent repos with a `docker-compose.yaml`), plus system services.
+- Monitoring and alerts: basic resource graphs, service health, simple notifications.
+- Backups and replication: status, schedules, restore points (copy a directory or volume where possible).
+- Certificates and updates: TLS cert status, system/package update hints.
 - Consistent lessweb aesthetic. Server-rendered HTML + HTMX. No heavy client framework. Header as the short tree of where you are and the only menu. Keyboard-first, modal where useful, quiet everywhere else.
 
-It should feel like the shell of a desktop environment: always available, quiet, and the place you go to manage the environment rather than to do the primary work. Dense where useful, empty where not. One line of status, then the list of tools.
+It should feel like the shell of a desktop environment and a lightweight TrueNAS/Coolify hybrid: always available, dense where the data matters, empty where it does not. One line of status, then the list of tools and system resources. Path-as-address throughout (e.g. `Storage / Pool / Dataset`, `Apps / lessorg`, `Network / Interfaces`).
 
 ### Integration Points
 - Shared authentication / session model (or clear SSO story).
 - Common data conventions where apps need to talk (e.g., contacts from micro-cloud usable by other tools).
 - Uniform deploy and backup story (volumes, single-directory backups, or compose-managed volumes).
-- The panel as the entry point and status surface for everything.
+- The panel as the entry point, status surface, and system management shell for everything.
 
 ## What to Avoid
 
@@ -87,7 +90,7 @@ It should feel like the shell of a desktop environment: always available, quiet,
 - Treating the apps as independent products that happen to share a logo.
 - Second menus or chrome that duplicates the path shown in the header.
 - Inbox-first or feature-first desks that bury the primary work.
-- Turning the panel into a full Cockpit clone or a marketing homepage. Keep it a launcher.
+- Turning the panel into a full Cockpit clone or a marketing homepage. Keep it a quiet, keyboard-first Cloud OS shell with the system features that earn their place.
 
 ## Tone and Decision Rule
 
