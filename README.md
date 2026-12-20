@@ -70,6 +70,12 @@ Apps come from `storage/apps.json`. Each entry is observed with a short GET to i
 go test ./...
 ```
 
+## Railway
+
+`railway.json` builds the `Dockerfile` and checks `GET /up`. The container listens on `0.0.0.0` and Railway's `PORT`. Set `APP_KEY`, `APP_ENV=production`, and `APP_DEBUG=false`. The process trusts the generated `*.up.railway.app` name and Railway's health-check host.
+
+The panel has no identity yet. A public Railway URL is reachable by anyone who has it. Use it to test the shell, then put identity in front before it manages a real instance.
+
 ## Status
 
 The panel shell is runnable. It shows live instance status and the known suite apps. Start, stop, logs, identity, and deploy come later.

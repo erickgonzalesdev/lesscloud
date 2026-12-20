@@ -8,6 +8,7 @@ import (
 	"path/filepath"
 	"testing"
 
+	"go.laravel.com/config"
 	"go.laravel.com/laraveltest"
 
 	"app/bootstrap"
@@ -112,4 +113,35 @@ func TestThemeStaticAndHealth(t *testing.T) {
 	missing := client.Get("/no-such-page")
 	missing.AssertNotFound().AssertSeeHTML(`<span aria-current="page">Not found</span>`)
 	missing.AssertDontSeeHTML(`aria-current="page">lesscloud`)
+}
+
+func TestRailwayGeneratedHostIsTrusted(t *testing.T) {
+	t.Setenv("RAILWAY_PROJECT_ID", "proj")
+	t.Setenv("PORT", "18080")
+	client := productionClient(t)
+	page := httptest.NewRequest(http.MethodGet, "/", nil)
+	page.Host = "lesscloud-production.up.railway.app"
+	client.Do(page).AssertOK().AssertSee("Instance")
+	health := httptest.NewRequest(http.MethodGet, "/up", nil)
+	health.Host = "healthcheck.railway.app"
+	client.Do(health).AssertOK()
+	other := httptest.NewRequest(http.MethodGet, "/", nil)
+	other.Host = "evil.test"
+	client.Do(other).AssertStatus(http.StatusBadRequest)
+}
+
+func TestRailwayHostIsRejectedOffRailway(t *testing.T) {
+	client := productionClient(t)
+	page := httptest.NewRequest(http.MethodGet, "/", nil)
+	page.Host = "lesscloud-production.up.railway.app"
+	client.Do(page).AssertStatus(http.StatusBadRequest)
+}
+
+func productionClient(t *testing.T) *laraveltest.Client {
+	t.Helper()
+	opts := bootstrap.Options()
+	cfg := laraveltest.Config()
+	cfg.App.Env = config.Production
+	opts.Config = cfg
+	return laraveltest.New(t, opts)
 }
