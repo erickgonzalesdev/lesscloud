@@ -1,0 +1,13 @@
+{{template "layout" .}}
+
+{{define "content"}}
+<h1>{{.App.Name}}</h1>
+<dl class="facts">
+  <dt>State</dt>
+  <dd>{{.App.State}}{{if .App.Detail}} · {{.App.Detail}}{{end}}</dd>
+  <dt>Address</dt>
+  <dd><a href="{{.App.URL}}">{{.App.URL}}</a></dd>
+  <dt>Health</dt>
+  <dd>{{.App.Check}}</dd>
+</dl>
+{{end}}
