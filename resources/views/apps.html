@@ -1,0 +1,7 @@
+{{template "layout" .}}
+
+{{define "content"}}
+<h1>Apps</h1>
+<p class="lead">Services this instance knows. The list is <code>storage/apps.json</code>.</p>
+{{template "apps.list" .}}
+{{end}}

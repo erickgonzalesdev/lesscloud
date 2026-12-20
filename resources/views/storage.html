@@ -1,0 +1,30 @@
+{{template "layout" .}}
+
+{{define "content"}}
+<h1>Storage</h1>
+<p class="lead">Mounted filesystems on this machine. Kernel virtual mounts are left out.</p>
+{{if .Mounts}}
+<table>
+  <thead>
+    <tr>
+      <th>Mount</th>
+      <th>Type</th>
+      <th>Used</th>
+      <th>Size</th>
+    </tr>
+  </thead>
+  <tbody>
+    {{range .Mounts}}
+    <tr>
+      <td>{{.Path}}</td>
+      <td>{{.FSType}}</td>
+      <td>{{.Used}} · {{.UsedPct}}%</td>
+      <td>{{.Size}}</td>
+    </tr>
+    {{end}}
+  </tbody>
+</table>
+{{else}}
+<p class="empty">No mounts could be read.</p>
+{{end}}
+{{end}}

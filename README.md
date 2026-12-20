@@ -42,25 +42,44 @@ See `CONTEXT.md` for the full design and architectural context. See `PROMPT.md` 
 
 ```
 lesscloud/
-├── panel/                 # Cloud OS management panel (suckless dwm/vim-like full Cloud OS + Coolify/Railway-style deploy for Laravel Go apps)
-├── apps/
-│   ├── lessweb/           # design system + reference app
-│   ├── lessorg/
-│   ├── website-builder/
-│   └── micro-cloud/
-├── core/                  # shared Go module: design tokens, base CSS, helpers, PocketBase bootstrap, HTMX patterns
-├── docs/
+├── panel files at the repository root   # Cloud OS management panel
+├── apps/                               # suite apps, when they move in
+├── core/                               # shared Go module, later
 ├── CONTEXT.md
-├── PROMPT.md              # integration prompt for preexisting apps
+├── PROMPT.md
 └── README.md
 ```
 
-The individual apps currently live in their own repositories. They will be brought into this monorepo (via move, subtree, or submodule) so shared improvements stay in lockstep, or remain independent repos that expose a `docker-compose.yaml` for the panel to manage. The panel is the new center of gravity: a full but quiet Cloud OS shell and deploy surface for the Laravel for Go + HTMX + PocketBase stack.
+The panel currently lives at the repository root so `go run .` matches the other suite apps. The individual apps still live in their own repositories. They will be brought into this monorepo (via move, subtree, or submodule) so shared improvements stay in lockstep, or remain independent repos that expose a `docker-compose.yaml` for the panel to manage.
+
+## Run the panel
+
+Go 1.27 or newer.
+
+```
+cp .env.example .env
+go run . key:generate
+go run .
+```
+
+Open http://127.0.0.1:8080. The panel binds to the loopback. `/` is the instance directory: Apps, Storage, and Network. The header is that path and the only menu.
+
+Apps come from `storage/apps.json`. Each entry is observed with a short GET to its health path. Storage and network are read from this machine.
+
+```
+go test ./...
+```
+
+## Railway
+
+`railway.json` builds the `Dockerfile` and checks `GET /up`. The container listens on `0.0.0.0` and Railway's `PORT`. Set `APP_KEY`, `APP_ENV=production`, and `APP_DEBUG=false`. The process trusts the generated `*.up.railway.app` name and Railway's health-check host.
+
+The panel has no identity yet. A public Railway URL is reachable by anyone who has it. Use it to test the shell, then put identity in front before it manages a real instance.
 
 ## Status
 
-Early. The monorepo is the place where the suite is designed and assembled. Individual apps are usable on their own today; the panel and deep integration are the next layer.
+The panel shell is runnable. It shows live instance status and the known suite apps. Start, stop, logs, identity, and deploy come later.
 
 ## License
 
-MIT (to be confirmed as code lands). Fonts remain SIL OFL; HTMX remains 0BSD.
+MIT. See `LICENSE`. HTMX remains 0BSD (`public/static/js/htmx.LICENSE.txt`).

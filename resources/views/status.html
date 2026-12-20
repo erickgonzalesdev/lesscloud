@@ -1,0 +1,3 @@
+<p class="meta" id="status" hx-get="/status" hx-trigger="every 8s" hx-swap="outerHTML">
+  {{.Host.Hostname}}{{if .Host.Uptime}} · up {{.Host.Uptime}}{{end}}{{if .Host.Load}} · load {{.Host.Load}}{{end}}{{if .Host.Memory}} · memory {{.Host.Memory}}{{end}}{{if .Host.Disk}} · disk {{.Host.Disk}}{{end}}
+</p>

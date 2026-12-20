@@ -1,0 +1,28 @@
+{{template "layout" .}}
+
+{{define "content"}}
+<h1>Network</h1>
+<p class="lead">Interfaces on this machine.</p>
+{{if .Interfaces}}
+<table>
+  <thead>
+    <tr>
+      <th>Interface</th>
+      <th>State</th>
+      <th>Addresses</th>
+    </tr>
+  </thead>
+  <tbody>
+    {{range .Interfaces}}
+    <tr>
+      <td>{{.Name}}</td>
+      <td>{{.State}}</td>
+      <td class="meta">{{.Addresses}}</td>
+    </tr>
+    {{end}}
+  </tbody>
+</table>
+{{else}}
+<p class="empty">No interfaces could be read.</p>
+{{end}}
+{{end}}

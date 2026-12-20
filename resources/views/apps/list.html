@@ -1,0 +1,24 @@
+<div id="apps" hx-get="/apps/status" hx-trigger="every 8s" hx-swap="outerHTML">
+  {{if .Apps}}
+  <table>
+    <thead>
+      <tr>
+        <th>Name</th>
+        <th>State</th>
+        <th>Address</th>
+      </tr>
+    </thead>
+    <tbody>
+      {{range .Apps}}
+      <tr>
+        <td><a href="/apps/{{.ID}}">{{.Name}}</a></td>
+        <td>{{.State}}</td>
+        <td class="meta">{{.URL}}</td>
+      </tr>
+      {{end}}
+    </tbody>
+  </table>
+  {{else}}
+  <p class="empty">No apps are listed.</p>
+  {{end}}
+</div>

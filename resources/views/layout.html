@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en"{{if ne .Theme "system"}} data-theme="{{.Theme}}"{{end}}>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{.Title}} · lesscloud</title>
+<link rel="stylesheet" href="/static/css/base.css">
+<link rel="stylesheet" href="/static/css/panel.css">
+<script src="/static/js/htmx.min.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#content">Skip to content</a>
+  <header class="site">
+    <div class="wrap bar">
+      <a class="wordmark" href="/"{{if not .Crumbs}} aria-current="page"{{end}}>lesscloud</a>
+      {{if .Crumbs}}
+      <nav class="nav path" aria-label="Where you are">
+        {{range .Crumbs}}
+        <span class="sep" aria-hidden="true">/</span>
+        {{if .URL}}<a href="{{.URL}}">{{.Name}}</a>{{else}}<span aria-current="page">{{.Name}}</span>{{end}}
+        {{end}}
+      </nav>
+      {{end}}
+      <div class="tools">
+        <form class="theme" action="/theme" method="post">
+          {{csrfField}}
+          <input type="hidden" name="next" value="{{.Path}}">
+          <div class="theme-set" role="group" aria-label="Theme">
+            <button type="submit" name="theme" value="light" aria-pressed="{{if eq .Theme "light"}}true{{else}}false{{end}}">Light</button>
+            <button type="submit" name="theme" value="dark" aria-pressed="{{if eq .Theme "dark"}}true{{else}}false{{end}}">Dark</button>
+            <button type="submit" name="theme" value="system" aria-pressed="{{if eq .Theme "system"}}true{{else}}false{{end}}">System</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </header>
+  <main id="content" class="wrap">
+    {{block "content" .}}{{end}}
+  </main>
+</body>
+</html>
